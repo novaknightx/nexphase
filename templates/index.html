@@ -3,38 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NexPhase — Personalized Study Assistant</title>
+  <title>NexPhase AI — VARK Personalized Study Assistant</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 p-6">
-  <div class="max-w-3xl mx-auto bg-white p-6 rounded shadow">
-    <h1 class="text-2xl font-bold mb-2">NexPhase — Syllabus-Based Study Assistant</h1>
-    <p class="text-sm text-gray-600 mb-4">Transform syllabus text or PDFs into personalized Reading, Visual, or Audio-style study modules.</p>
+<body class="bg-slate-100 min-h-screen p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow border border-slate-200">
+    <h1 class="text-2xl font-bold text-slate-900 mb-1">NexPhase AI — VARK Study Assistant</h1>
+    <p class="text-sm text-slate-600 mb-5">
+      Transform any syllabus or PDF into personalized Visual, Audio, Reading, or Kinesthetic study modules.
+    </p>
 
     <form method="POST" enctype="multipart/form-data">
-      <textarea name="syllabus" rows="8" class="w-full border p-2 mb-4 rounded"
-        placeholder="Paste your syllabus here (e.g. Unit 1: Basics&#10;Topic A, Topic B)..."></textarea>
+      <textarea
+        name="syllabus"
+        rows="8"
+        class="w-full border border-slate-300 p-3 mb-4 rounded-lg text-sm"
+        placeholder="Paste your syllabus or topics here (e.g. Unit 1: Java &amp; OOP&#10;Encapsulation, Inheritance, Collections)..."
+      >{{ syllabus_input or '' }}</textarea>
 
       <div class="mb-4">
-        <label class="block text-sm font-medium text-gray-700 mb-1">Or upload a syllabus PDF (optional)</label>
-        <input type="file" name="pdf" accept=".pdf" class="block w-full text-sm text-gray-600" />
+        <label class="block text-sm font-medium text-slate-700 mb-1">Or upload a syllabus PDF (optional)</label>
+        <input type="file" name="pdf" accept=".pdf" class="block w-full text-sm text-slate-600" />
       </div>
 
       <div class="flex flex-wrap gap-3 items-center mb-4">
-        <select name="style" class="border p-2 rounded">
-          <option value="reading">Reading Based</option>
-          <option value="visual">Visual Based</option>
-          <option value="audio">Audio Based</option>
+        <select name="style" class="border border-slate-300 p-2 rounded-lg text-sm">
+          <option value="visual" {% if selected_style == 'visual' %}selected{% endif %}>Visual (V)</option>
+          <option value="audio" {% if selected_style == 'audio' %}selected{% endif %}>Audio (A)</option>
+          <option value="reading" {% if selected_style == 'reading' %}selected{% endif %}>Reading / Writing (R)</option>
+          <option value="kinesthetic" {% if selected_style == 'kinesthetic' %}selected{% endif %}>Kinesthetic (K)</option>
         </select>
 
-        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded font-medium">
+        <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold">
           Generate Learning Content
         </button>
       </div>
     </form>
 
     {% if result %}
-      <pre class="mt-6 bg-gray-900 text-green-200 p-4 rounded whitespace-pre-wrap">{{ result }}</pre>
+      <pre class="mt-6 bg-slate-900 text-emerald-300 p-4 rounded-lg whitespace-pre-wrap text-sm">{{ result }}</pre>
     {% endif %}
   </div>
 </body>
